@@ -1,0 +1,207 @@
+{
+  "name": "Sticky Wings PH",
+  "shortName": "Sticky Wings",
+  "branch": "Orani",
+  "address": "National Rd., Leona Subd., Orani, Bataan",
+  "location": {
+    "lat": 14.8007,
+    "lng": 120.5367
+  },
+  "_locationHelp": "The store's map pin: delivery distances are measured from here. Now set to Orani town centre (approximate). Put the shop's exact spot: in Google Maps, press and hold on the shop, then copy the two numbers it shows (latitude, longitude).",
+  "phone": "+63 976 003 2496",
+  "facebookUrl": "https://www.facebook.com/stickywingsph",
+  "messengerUrl": "https://m.me/stickywingsph",
+  "design": "ticket",
+  "defaultCity": "Orani, Bataan",
+  "currencySymbol": "₱",
+  "delivery": {
+    "firstKm": 2,
+    "firstFee": 40,
+    "perKm": 10,
+    "maxKm": 20,
+    "roadFactor": 1.3
+  },
+  "_deliveryHelp": "Delivery fee: firstFee for the first firstKm km, then perKm for every started km after that. No delivery beyond maxKm (pickup only). Distance = straight line from the store's pin × roadFactor (roads are not straight).",
+  "hours": "",
+  "_hoursHelp": "Optional. Shown when the store is closed, e.g. \"daily, 11am to 10pm\". Leave empty to hide.",
+  "minimumOrder": 0,
+  "orderTypes": {
+    "delivery": true,
+    "pickup": true
+  },
+  "payments": [
+    {
+      "id": "cash",
+      "label": "Cash",
+      "hint": "Pay the rider, or pay at the counter for pickup"
+    },
+    {
+      "id": "gcash",
+      "label": "GCash",
+      "hint": "We'll send our GCash details after we confirm your order"
+    }
+  ],
+  "gcash": {
+    "name": "",
+    "number": ""
+  },
+  "places": {
+    "barangays": {
+      "Apollo": [
+        14.7931,
+        120.536
+      ],
+      "Bagong Paraiso": [
+        14.7963,
+        120.5279
+      ],
+      "Balut": [
+        14.8063,
+        120.5299
+      ],
+      "Bayan": [
+        14.7994,
+        120.5344
+      ],
+      "Calero": [
+        14.803,
+        120.5376
+      ],
+      "Centro I": [
+        14.8009,
+        120.5365
+      ],
+      "Centro II": [
+        14.8014,
+        120.5388
+      ],
+      "Doña": [
+        14.8034,
+        120.4885
+      ],
+      "Kabalutan": [
+        14.8166,
+        120.5369
+      ],
+      "Kaparangan": [
+        14.7926,
+        120.5396
+      ],
+      "Maria Fe": [
+        14.7894,
+        120.5374
+      ],
+      "Masantol": [
+        14.8022,
+        120.5353
+      ],
+      "Mulawin": [
+        14.8012,
+        120.5332
+      ],
+      "Pag-asa": [
+        14.7704,
+        120.4554
+      ],
+      "Paking-Carbonero": [
+        14.8022,
+        120.5383
+      ],
+      "Palihan": [
+        14.8057,
+        120.5374
+      ],
+      "Pantalan Bago": [
+        14.8033,
+        120.5412
+      ],
+      "Pantalan Luma": [
+        14.8013,
+        120.5417
+      ],
+      "Parang Parang": [
+        14.7968,
+        120.5376
+      ],
+      "Puksuan": [
+        14.8068,
+        120.5325
+      ],
+      "Sibul": [
+        14.7941,
+        120.4578
+      ],
+      "Silahis": [
+        14.7997,
+        120.5371
+      ],
+      "Tagumpay": [
+        14.8072,
+        120.5144
+      ],
+      "Tala": [
+        14.7546,
+        120.4305
+      ],
+      "Talimundoc": [
+        14.8131,
+        120.5089
+      ],
+      "Tapulao": [
+        14.8131,
+        120.5208
+      ],
+      "Tenejero": [
+        14.7985,
+        120.5404
+      ],
+      "Tugatog": [
+        14.8007,
+        120.5209
+      ],
+      "Wawa": [
+        14.801,
+        120.5407
+      ]
+    },
+    "towns": {
+      "Samal": [
+        14.7693,
+        120.5421
+      ],
+      "Abucay": [
+        14.7213,
+        120.5348
+      ],
+      "Hermosa": [
+        14.8312,
+        120.5075
+      ],
+      "Balanga": [
+        14.6795,
+        120.5409
+      ],
+      "Pilar": [
+        14.6669,
+        120.5528
+      ],
+      "Orion": [
+        14.6198,
+        120.5802
+      ],
+      "Dinalupihan": [
+        14.8663,
+        120.4631
+      ],
+      "Limay": [
+        14.5625,
+        120.5949
+      ],
+      "Morong": [
+        14.6779,
+        120.2652
+      ]
+    }
+  },
+  "_placesHelp": "Centres of Orani's 29 barangays and of nearby towns (from PhilAtlas). When a customer has not shared a map pin, the delivery distance is estimated from the centre of their barangay (in Orani) or town."
+}

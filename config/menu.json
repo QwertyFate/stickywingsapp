@@ -1,0 +1,97 @@
+{
+  "_note": "Edit this file to change the menu; the server picks up changes without a restart. Set \"confirmed\": true on an item once its name, pieces and price match the real menu. Items still marked false are listed as a warning in the admin page. Prices below marked _source 'Foodpanda' came from the Orani Foodpanda listing (Foodpanda prices are often higher than in-store). Everything marked 'PLACEHOLDER' is a guess and must be replaced.",
+
+  "flavors": [
+    { "id": "honey-garlic", "name": "Honey Garlic", "short": "Honey", "note": "Sweet and garlicky", "heat": 0, "color": "#E9A23B" },
+    { "id": "soy-garlic", "name": "Soy Garlic", "short": "Soy", "note": "Savory soy with garlic", "heat": 0, "color": "#8A4A22" },
+    { "id": "buffalo", "name": "Buffalo", "short": "Buffalo", "note": "Tangy and spicy", "heat": 2, "color": "#E0461C" },
+    { "id": "salted-egg", "name": "Salted Egg", "short": "Egg", "note": "Rich, creamy and salty", "heat": 0, "color": "#F2C94C" },
+    { "id": "garlic-parmesan", "name": "Garlic Parmesan", "short": "Parmesan", "note": "Buttery garlic and cheese", "heat": 0, "color": "#E8D9B0" },
+    { "id": "sweet-chili", "name": "Sweet Chili", "short": "Chili", "note": "Sweet with a little kick", "heat": 1, "color": "#D7263D" }
+  ],
+  "_flavorsSource": "PLACEHOLDER: replace with the real Sticky Wings flavor list",
+  "_flavorsHelp": "short: a one-word name used where space is tight (optional). note: a few words on how it tastes, shown when choosing sauces (optional). heat: 0 (not spicy) to 3 (very spicy). color: the sauce color shown in the app, as #RRGGBB.",
+
+  "categories": [
+    {
+      "id": "wings",
+      "name": "Sticky Wings",
+      "items": [
+        {
+          "id": "sticky-wings",
+          "name": "Sticky Wings",
+          "description": "Deep-fried chicken wings and drumettes, tossed in your choice of sauce.",
+          "image": "",
+          "badge": "Classic",
+          "variants": [
+            { "id": "6pc", "name": "6 pcs", "price": 329, "flavors": 1 },
+            { "id": "12pc", "name": "12 pcs", "price": 629, "flavors": 2 },
+            { "id": "24pc", "name": "24 pcs", "price": 1199, "flavors": 3 }
+          ],
+          "confirmed": false,
+          "_source": "Item from Foodpanda; sizes and prices are PLACEHOLDER"
+        },
+        {
+          "id": "mini-coop-box",
+          "name": "Mini Coop Box",
+          "description": "Wings and drumettes for the barkada. Mix your favorite flavors.",
+          "image": "",
+          "badge": "Sharing",
+          "variants": [
+            { "id": "box", "name": "24 pcs", "price": 1370, "flavors": 3 }
+          ],
+          "confirmed": false,
+          "_source": "Price from Foodpanda; piece count and flavor count are PLACEHOLDER"
+        },
+        {
+          "id": "coop-box",
+          "name": "Coop Box",
+          "description": "40 pcs wings and drumettes. Choose 4 flavors.",
+          "image": "",
+          "badge": "Party size",
+          "variants": [
+            { "id": "box", "name": "40 pcs", "price": 2124, "flavors": 4 }
+          ],
+          "confirmed": false,
+          "_source": "Foodpanda"
+        }
+      ]
+    },
+    {
+      "id": "bites",
+      "name": "Sticky Bites",
+      "items": [
+        {
+          "id": "sticky-bites",
+          "name": "Sticky Bites",
+          "description": "Boneless, bite-size pieces of chicken tossed in your choice of sauce.",
+          "image": "",
+          "badge": "Boneless",
+          "variants": [
+            { "id": "regular", "name": "Regular", "price": 274, "flavors": 1 }
+          ],
+          "confirmed": false,
+          "_source": "Foodpanda ('from ₱274'; other sizes unknown)"
+        }
+      ]
+    },
+    {
+      "id": "rice-bowls",
+      "name": "Rice Bowls",
+      "items": [
+        {
+          "id": "beef-tapa",
+          "name": "Beef Tapa Rice Bowl",
+          "description": "Beef tapa served over rice.",
+          "image": "",
+          "badge": "",
+          "variants": [
+            { "id": "regular", "name": "Regular", "price": 274, "flavors": 0 }
+          ],
+          "confirmed": false,
+          "_source": "Foodpanda"
+        }
+      ]
+    }
+  ]
+}

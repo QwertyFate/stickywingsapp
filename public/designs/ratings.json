@@ -1,0 +1,312 @@
+{
+  "note": "Scores from independent strict raters. Each one measured every screen at 390, 360 and 320 wide and on desktop, and scored craft first: edges, spacing, consistency, then friendliness and fun. The scale is strict: the earlier version of the app counts as 75, and 95+ means a picky owner could find nothing. These scores were given before orders moved to Messenger (December 14): the checkout, the order pages and the delivery fee have changed since, so the parts about placing and tracking orders no longer apply.",
+  "rubric": [
+    {
+      "id": "layout",
+      "name": "Layout & alignment",
+      "max": 15
+    },
+    {
+      "id": "spacing",
+      "name": "Spacing & rhythm",
+      "max": 10
+    },
+    {
+      "id": "consistency",
+      "name": "Consistency",
+      "max": 15
+    },
+    {
+      "id": "type",
+      "name": "Text & hierarchy",
+      "max": 10
+    },
+    {
+      "id": "polish",
+      "name": "Polish & brand",
+      "max": 10
+    },
+    {
+      "id": "friendly",
+      "name": "Customer friendly",
+      "max": 15
+    },
+    {
+      "id": "fun",
+      "name": "Interactive & fun",
+      "max": 10
+    },
+    {
+      "id": "states",
+      "name": "Feedback & states",
+      "max": 5
+    },
+    {
+      "id": "a11y",
+      "name": "Accessibility",
+      "max": 5
+    },
+    {
+      "id": "robust",
+      "name": "Reliability & home screen",
+      "max": 5
+    }
+  ],
+  "designs": {
+    "honey": {
+      "score": 99,
+      "rounds": [
+        79,
+        88.5,
+        94,
+        94.5,
+        94.5,
+        94.5,
+        94.5,
+        94.5,
+        94.9,
+        94,
+        94.9,
+        99
+      ],
+      "verdict": "All four round-13 claims hold at 390, 360, 320 and 1280: a double tap on the bin or Remove takes out one line only, lines removed close together come back with one Undo in their old places, an old tap no longer blocks the next one, a double tap on the header address card no longer focuses a field, and a deliberate View cart 0.65s after Add opens the cart while Place order still waits a full second. One thing is left that a picky owner could point at: the Undo offer disappears the moment a quantity is changed on another line. Layout, spacing, type and every state measured and looked clean at all four sizes.",
+      "categories": {
+        "layout": {
+          "score": 15,
+          "note": "No sideways scroll, nothing clipped or overlapping at any of the four sizes; desktop stays one centred 528px column as intended."
+        },
+        "spacing": {
+          "score": 10,
+          "note": "16px gutter everywhere on phones; gaps and paddings stay on the 4/8/12/16/20/24/32 steps. The new 'Removed 2 items' note sits on the same 12px inset as the single-item note."
+        },
+        "consistency": {
+          "score": 15,
+          "note": "Corners are 20 (cards, sheet top), 14 (controls), 12 (inner tiles) or pill, with no strays. Buttons, notices and links look the same on every screen."
+        },
+        "type": {
+          "score": 10,
+          "note": "Sizes stay on 12/13/14/16/17/20/26 with weights 400/700/800/900. No cut-off or awkwardly wrapped text found, including the long-content states at 320."
+        },
+        "polish": {
+          "score": 10,
+          "note": "Stylesheet is unchanged since round 11 and the screenshots still look finished: drip header, sheet, status card, tracker and bottom bar all clean."
+        },
+        "friendly": {
+          "score": 14,
+          "note": "Double taps are now safe everywhere I tried them and deliberate taps are no longer swallowed. One point off for the Undo offer vanishing when a quantity is changed on another line."
+        },
+        "fun": {
+          "score": 10,
+          "note": "Drip header, glaze caption, Surprise me spin, fly-to-cart, confetti and the dripping progress bar all still work and are switched off under reduced motion."
+        },
+        "states": {
+          "score": 5,
+          "note": "Empty, closed, sold out (items and flavors), offline, reconnecting, refused, failed, sending, every order status for delivery and pickup, cancelled, and GCash with and without a number all present and correct."
+        },
+        "a11y": {
+          "score": 5,
+          "note": "No tap target under 44px, no contrast failures in the automated check, focus returns sensibly after Back and after Undo, reduced motion respected."
+        },
+        "robust": {
+          "score": 5,
+          "note": "Exactly one order per double tap on Place order at every size; reload keeps cart, picks, draft details and history place; console clean."
+        }
+      },
+      "strengths": [
+        "Bin tapped twice at 100, 400, 700 and 900ms removes one line only at all four sizes; Remove tapped twice on sold-out lines (150/400/700ms) and on the confirm sheet (up to 450ms) also removes one only.",
+        "Two lines removed 1.15s apart show one note, 'Removed 2 items · Undo', and a single Undo puts both back in their original order; removing all three gives an empty cart with a 'Removed 3 items · Undo' toast that restores everything.",
+        "Open an item, wait, go Back or press Escape, then tap the same card 300ms or 700ms later: it opens. The old tap is forgotten.",
+        "Header address card tapped twice at 100, 300 and 500ms opens Your details with no field focused and no keyboard; a deliberate tap at 700ms focuses the name field as expected.",
+        "Add then the same spot: ignored at 300 and 500ms, opens the cart at 650 and 850ms. View cart then Place order at the same spot: no order at 650 or 900ms, order placed at 1150ms. Save changes then the same spot: no order at 700 or 950ms.",
+        "Double-tap matrix of 20 actions at gaps of 40, 150, 300 and 450ms, at all four sizes, produced no double action, no accidental order, no accidental save and no accidental removal.",
+        "Full first-time walkthrough and the extra-states run finished without a failed step at 390, 360, 320 and 1280; no sideways scroll, no small targets, no clipped text and no contrast failures in the measurements."
+      ],
+      "fixed": [
+        "Every edge, gap and corner on one scale, checked by an alignment audit at four screen sizes",
+        "Sticky category chips, buttons that never wrap, a sticky offline strip",
+        "Edit, Change flavor and Remove on every checkout line, with Undo",
+        "Details in two short cards; the phone number is formatted for you; half-typed details are kept",
+        "\"Your usual?\", an order-in-progress card and \"How it works\" on the menu",
+        "The GCash note says exactly what to send, and when",
+        "A double tap can never place an order, save twice or jump to another page",
+        "Removing a line is double-tap safe, and one Undo brings back everything you just removed",
+        "Harmless taps (View cart, cards) respond quickly; only Place order and removals wait a full second",
+        "After the last round: Undo stays when you change another line's quantity"
+      ],
+      "remaining": []
+    },
+    "lab": {
+      "score": 95,
+      "rounds": [
+        77,
+        92.5,
+        94,
+        94.5,
+        94.5,
+        94.5,
+        94.5,
+        95
+      ],
+      "verdict": "All six round-7 points are fixed and nothing on the tray moves by itself any more. Eight small things remain: the two a customer is most likely to meet are that the page still jumps 77px on the first tap made more than 8 seconds after removing a line, and that the order button's total disappears for about 5 seconds while it shows a message.",
+      "categories": {
+        "layout": {
+          "score": 15,
+          "note": "All 20 audited screens sit on the 16px gutter at 390, 360 and 320, the centred column holds at 1280, and the page was never wider than the screen in any frame of 22 transitions at three sizes. The dock is 88px (12px, slider, 12px) with or without a message, and nothing floats over the page. Nothing found."
+        },
+        "spacing": {
+          "score": 9.5,
+          "note": "32px end-of-page clearance on every page, including the tray (33px). The message is tight inside the slider when it is long: 4px from the arrows at 390, and on two lines at 360 and 320 the text sits 7px from the slider's top and 8px from its bottom."
+        },
+        "consistency": {
+          "score": 15,
+          "note": "One token set, one wording per thing, and guarded controls now all dim when they ignore a tap, the order knob included (60% until 600ms after the first tap). Nothing found."
+        },
+        "type": {
+          "score": 10,
+          "note": "No truncation or clipping on any audited screen; every message fits the slider at 320 in at most two lines. Nothing found."
+        },
+        "polish": {
+          "score": 9,
+          "note": "Nothing moved in 10 untouched seconds after a removal at any size. The jump has moved rather than gone: once the Undo row is more than 8 seconds old, the next tap that redraws the tray removes it and everything below jumps up 77px at that instant, with no animation."
+        },
+        "friendly": {
+          "score": 13.5,
+          "note": "Undo now covers several removals in one row and puts every line back in place. Two regressions from putting the message in the slider: the total is not on the order button for about 5 seconds (and not elsewhere in the first view), and 'Slide to order / All set! Slide to order.' says the same thing twice."
+        },
+        "fun": {
+          "score": 10,
+          "note": "Wheel, sauce-coloured box, heat gauge, slide-to-order, confetti and status scenes all work at every size. Nothing found."
+        },
+        "states": {
+          "score": 4,
+          "note": "A single skipped item is always named now. Two gaps in the new message: it does not appear at all while the slider is blocked (closed, offline, or a sold-out line), and a sold-out warning looks the same as 'Tray updated' (no icon or colour)."
+        },
+        "a11y": {
+          "score": 4.5,
+          "note": "Removing a line by keyboard now puts focus on Undo with a visible ring, and the message is still announced through a hidden live region. After pressing Undo, focus drops to the page body."
+        },
+        "robust": {
+          "score": 4.5,
+          "note": "Double taps are safe on the bin, minus at 2, pin, knob, Undo and the 22-action matrix at three sizes. One hole tied to the jump above: a double tap on Cash after an expired Undo row ends with GCash selected, because Cash moves from under the finger."
+        }
+      },
+      "strengths": [
+        "Nothing moves untouched: positions were identical 0.9s and 10.4s after a removal at 390, 360 and 320.",
+        "The tray message covers nothing and lets no taps through; the dock is 88px in every state except an order error.",
+        "Undo is thorough: 'Removed 2 items · Undo' restores every line to its exact place, works on an emptied tray, and still works after the 8 seconds if the row is showing.",
+        "A skipped item is named in full ('Added. Beef Tapa Rice Bowl is sold out.') at every width.",
+        "No static layout, type or contrast fault on any of 20 screens at four sizes, and all earlier fixes still hold."
+      ],
+      "fixed": [
+        "A double tap after any screen change is ignored (Add to tray, Use these, Next, the wheel)",
+        "The builder steps slide in without ever widening the page",
+        "Dock notes never grow the dock or leave an empty band",
+        "Contrast and alignment audited on 322 screens",
+        "Removing a tray line is double-tap safe and shows \"Removed · Undo\" in its place",
+        "The order knob needs a separate, deliberate second tap",
+        "Tray messages show inside the slider, so nothing floats over the page and the dock never changes size",
+        "Nothing on the tray moves by itself; several removals come back with one Undo",
+        "A single sold-out item is named; the order knob dims when it ignores a too-quick tap"
+      ],
+      "remaining": [
+        "That tap redraws the tray, the Undo row (77px) disappears and everything below jumps up 77px at once",
+        "The message takes the place of the total for 4.5 to 5.6 seconds",
+        "With GCash selected and an Undo row older than 8 seconds on the tray, a double tap on Cash (250ms apart) ends with GCash selected: the…",
+        "The slider reads 'SLIDE TO ORDER' with 'All set! Slide to order.' directly under it: the same instruction twice",
+        "At 390 'Added. Beef Tapa Rice Bowl is sold out.' runs from 8px after the knob to 4px before the arrows. At 360 and 320 it wraps to two…",
+        "No message is shown at all",
+        "'Added. Beef Tapa Rice Bowl is sold out.' looks exactly like 'Tray updated': same colour, no icon. The red warning mark the note had…",
+        "After Enter on Undo the lines come back but focus is on the page body, so the next Tab starts from the top of the page"
+      ]
+    },
+    "ticket": {
+      "score": 96,
+      "rounds": [
+        80.6,
+        89.3,
+        91.8,
+        94.1,
+        96
+      ],
+      "verdict": "Every round-4 fix holds when measured: the install strip, one bordered secondary-button style, confetti behind content, the centred install help page, the footer using the browser's install prompt. What is left is a handful of few-pixel items a very picky owner could still measure (6px extra below the notes textarea, the Edit button 6px from the card's top border, Edit and Remove unequal at 360). That keeps it just above 95 under this strict scale.",
+      "categories": {
+        "layout": {
+          "score": 13.8,
+          "note": "Verified at 390/360/320/1280: gutters exact (16px, 12px at 320); receipt box 16-374 with top at y=76; card heading text starts 18.6-19px from the card top in every card (My details now matches The store and Privacy); a card that ends in a button has 18px below it; install strip is 64px at 390, 360 and 320 with a 33-50px gap between title and button (320 title wraps to two lines, no touch). Edit and Remove are equal widths at 390 (91px each), 320 (126px each) and desktop (174px each). Still off: (1) the notes textarea (ticket 'Note for the kitchen' and builder 'Anything we should know?') has 24.2px between its bottom and the card edge vs 18px at the top, at every size, because it sits inline on a text baseline. (2) The 44px Edit button sits 6px from the card's top border but 18px from its right border (Me, Deliver to, Pick up at). (3) At 360 Edit is 68px and Remove 84px (not equal)."
+        },
+        "spacing": {
+          "score": 9.5,
+          "note": "The 16/12 rhythm holds on every route; the first-time install strip sits between menu sections with 16px above and below; empty ticket, no orders, not-found and the install help page are centred in the free space; how-card hidden once details and a ticket exist. Remaining: on the install help page the heading and subtitle stay at the top while the cards and button float about 170px lower, so the page reads as two disconnected pieces. Receipt lines at 320 are 146-270px because Edit/Remove take a second row."
+        },
+        "consistency": {
+          "score": 14.7,
+          "note": "Secondary actions are now one small bordered 44px button: Edit, Remove, Not now, Remove pin, Our Facebook page, Clear my details and history, footer Add to Home Screen (verified: all 44px tall). One 16/800 card heading, one OPTIONAL tag, curly quotes, flat cards, flat Edit/Remove inside the receipt, same View ticket toast for both adds. Remaining: the strip's dismiss × is a bare icon, not a bordered button like the rest."
+        },
+        "type": {
+          "score": 9.3,
+          "note": "Only 12/14/16/18/22/28px are used; price hints are 14px and number-disc labels 14/700 (verified). The orphan, straight-quote and phone-split scan of every route and all six order statuses at 4 sizes is clean, and no 'null/undefined/NaN/[object]' appears on any screen. Remaining: at 360 the receipt sauce list wraps with a leading dot ('· Sweet Chili'), about 17 weight/family combinations remain, and menu descriptions run 2-3 lines so rows differ in height (deliberate)."
+        },
+        "polish": {
+          "score": 9.8,
+          "note": "Seamless whole-tooth receipt, crisp flat receipt buttons, '+1' stamp, tile press tilt (verified: rotate about 4 degrees and scale 0.94 on press), clean closed and sold-out screens. Remaining: at 4x the side borders meet the first and last tooth with a roughly 1px step."
+        },
+        "friendly": {
+          "score": 14.8,
+          "note": "'3 sizes / Up to 3 sauces / 1 sauce / Ready to add' under every price, 'View ticket' on both add toasts, 'Try these instead' for sold-out items, 'View' while closed, the strip after a first section for first-time iPhone/Messenger visitors (it no longer pushes dishes down), and the footer button opens the browser's own install prompt when it exists (verified: prompt called once, no navigation) and the help page otherwise (verified on iOS UA). Remaining: the first-time strip sits between two menu sections and reads like a menu item."
+        },
+        "fun": {
+          "score": 9.5,
+          "note": "Punch card, Surprise me, flying slip, tab-badge pop, '+1' ink stamp, the press tilt on dish pictures and ink stamps. The confetti now falls behind the opaque cards, so on the Done page only a few pieces show in the kraft gaps; the celebration is weak. Menu browsing is otherwise plain."
+        },
+        "states": {
+          "score": 4.9,
+          "note": "Closed, sold-out (menu, sauce, item with alternatives), offline (2-line bar), start-up error with brand rail, refused and retry orders, centred empty and not-found states and all statuses are handled. The closed banner has no reopening time (the store has not set hours)."
+        },
+        "a11y": {
+          "score": 4.7,
+          "note": "No audited target is under 44px on any route at 390/360/320 (including the strip ×, stepper buttons and the new bordered secondary buttons). Placeholder 5.26:1, rings 3.9:1, ink focus ring, reduced motion supported. Remaining: many 12px mono tags (OPTIONAL, counts, tab labels)."
+        },
+        "robust": {
+          "score": 5,
+          "note": "No console errors (only the expected 409 when closed), double tap = 1 POST, retry says it will not be placed twice, Back after an order lands on the menu, reload is safe, beforeinstallprompt redraws the menu at once, and the footer install button calls the native prompt. I found nothing to deduct."
+        }
+      },
+      "strengths": [
+        "All eleven round-4 claims I could measure hold: strip gap and wrapping, 18px heading offsets, a single bordered 44px secondary button, flat equal receipt buttons at 390/320/desktop, phone on its own line, 14px hints, confetti behind content, centred install page, native install prompt.",
+        "A very tight system: six font sizes, one card heading, one OPTIONAL tag, whole-tooth seamless receipt on the exact 16px card line, zero orphans, zero straight quotes and zero stray 'null' text in my full scan.",
+        "Compact, tappable ticket and menu: one control row at 360+, equal columns at 320, 44px targets everywhere, equal 58px footers in every menu row.",
+        "Complete states, honest feedback and fun: closed, sold-out with alternatives, offline, retry-safe orders, 'View ticket' toast, '+1' stamp with tile press, install strip that does not push dishes down."
+      ],
+      "fixed": [
+        "\"Order again\" is centred (its icon was missing)",
+        "The receipt lines up exactly with every card; its torn edge has whole teeth",
+        "One heading style and one \"Optional\" tag on every card",
+        "Curly quotes everywhere; no lonely last words; menu descriptions show in full",
+        "\"View ticket\" right after adding; step 1 ticks; the ticket badge pops",
+        "The Add to Home Screen card also shows on the menu for returning customers",
+        "A sold-out item says so with a clear button back to the menu",
+        "Back after ordering lands on the menu",
+        "Better contrast on hints, tracker rings and full sauce rows",
+        "Ticket lines are one compact row (stepper, Edit, Remove), and the receipt edges are crisp vector teeth",
+        "One text scale with no 13px text, and no orphan words",
+        "A slim \"Add to Home Screen\" strip on the menu as soon as you start an order",
+        "An ink \"+1\" stamps onto a dish when you add it; \"3 sizes\" and \"Up to 3 sauces\" under each price",
+        "A sold-out dish suggests three that are in stock",
+        "Closed store: no stray text, no how-to card, and \"View\" instead of Add",
+        "One small bordered \"Edit\" everywhere; separators never end a line",
+        "After the last round: note boxes end on the 18px line, Edit/Remove are equal at every size, sauces are listed with commas, the install strip's × is a bordered button and sits apart from the dishes, and the help page is centred as one block"
+      ],
+      "remaining": [
+        "The 44px Edit button is 6px from the card's top border but 18px from its right border, so it reads as jammed into the top corner",
+        "Each ticket line is 146-270px because the stepper row and the two-column Edit/Remove row take two rows",
+        "About 17 weight/family combinations remain, many 12px mono tags",
+        "Descriptions run 2-3 lines, so rows are 164-183px tall at 390",
+        "Side borders meet the first and last tooth with a roughly 1px step",
+        "With confetti behind opaque cards, only a few pieces show in the kraft gaps (about 6 pieces visible at 400ms), so the celebration barely…",
+        "Browsing is plain apart from the press tilt and '+1' stamp",
+        "The closed banner has no reopening time (the store has not set its hours",
+        "Many 12px mono tags (OPTIONAL, counts, tab labels)"
+      ]
+    }
+  }
+}

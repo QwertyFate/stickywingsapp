@@ -1,0 +1,19 @@
+{
+  "name": "stickywingsorder",
+  "version": "1.0.0",
+  "description": "Online ordering for Sticky Wings PH (mobile web app with Add to Home Screen + store order page)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
