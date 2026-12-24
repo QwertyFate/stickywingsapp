@@ -121,14 +121,27 @@
 
   const peso = (n) => `₱${Number(n || 0).toLocaleString('en-PH', { maximumFractionDigits: 2 })}`;
 
+  /** Short code for an order: shown in the Messenger message and next to the order on the store page. */
+  D.orderRef = (ref) => String(ref || '').replace(/[^a-z0-9]/gi, '').slice(-4).toUpperCase();
+
+  /** How the customer pays, in the message's words (the same on every design and on the server). */
+  D.paymentText = (store, orderType, paymentId) => {
+    const pay = ((store && store.payments) || []).find((p) => p.id === paymentId);
+    if (!pay) return '';
+    if (pay.id === 'cash') return orderType === 'pickup' ? 'Cash at pickup' : 'Cash on delivery';
+    if (pay.id === 'gcash') return 'GCash (please send your GCash details)';
+    return pay.label;
+  };
+
   /**
    * order = { store, profile, lines: [{ qty, name, variant, flavors: [names], note, lineTotal }],
-   *           orderType, payment (label), notes, quote, subtotal, total }
+   *           orderType, payment (label), notes, quote, subtotal, total, ref (short code, optional) }
    */
   D.message = (order) => {
     const { store, profile: p, lines, quote: q } = order;
     const out = [];
     out.push(`NEW ORDER · ${store.name}${store.branch ? ` (${store.branch})` : ''}`);
+    if (order.ref) out.push(`Ref: ${order.ref}`);
     out.push('');
     for (const l of lines) {
       out.push(`${l.qty}× ${l.name}${l.variant ? ` (${l.variant})` : ''}: ${peso(l.lineTotal)}`);
@@ -192,9 +205,36 @@
     }
   };
 
+  /* ------------------------------------------------------------------ */
+  /* The store's copy of the order                                        */
+  /* ------------------------------------------------------------------ */
+
+  /** What the server needs to save an order: ids only. It looks up names, prices and the delivery fee itself. */
+  D.orderPayload = ({ ref, cart, checkout, profile }) => ({
+    ref: ref || '',
+    orderType: checkout.orderType,
+    payment: checkout.payment,
+    notes: checkout.notes || '',
+    profile,
+    lines: (cart || []).map((l) => ({ itemId: l.itemId, variantId: l.variantId, qty: l.qty, flavors: l.flavors || [], note: l.note || '' })),
+  });
+
+  /** Send the order to the store's records (saved in Supabase or data/orders.json). Never throws: Messenger still works offline. */
+  D.saveOrder = (payload) =>
+    fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then((res) =>
+        res
+          .json()
+          .catch(() => ({}))
+          .then((data) => ({ ok: res.ok, status: res.status, ...data }))
+      )
+      .catch(() => ({ ok: false, offline: true }));
+
   /** Copy the order (in case Messenger leaves the box empty), then open the store's Messenger chat. */
   // Both steps start inside the customer's tap: browsers only allow copying and opening a new tab from a tap.
-  D.send = async (store, text) => {
+  // With `order` (D.orderPayload) a copy is sent to the store's records straight away as well.
+  D.send = async (store, text, order) => {
+    const saved = order ? D.saveOrder(order) : null;
     const copying = D.copy(text);
     const link = D.messengerLink(store, text);
     if (link) {
@@ -203,8 +243,10 @@
       if (w) w.opener = null;
       else window.location.href = link;
     }
-    return { copied: await copying, link };
+    return { copied: await copying, link, saved };
   };
 
-  window.SWDelivery = D;
+  // Browser: window.SWDelivery. Node (the server): require() gives the same helpers, for the delivery fee and the order message.
+  if (typeof module === 'object' && module.exports) module.exports = D;
+  if (typeof window !== 'undefined') window.SWDelivery = D;
 })();

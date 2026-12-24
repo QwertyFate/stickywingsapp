@@ -6,7 +6,7 @@
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": "{config,public,data}/**"
+        "includeFiles": "{config,public,data}/**,supabase/schema.sql"
       }
     }
   ],

@@ -1,11 +1,11 @@
 # Sticky Wings PH: online ordering
 
-A mobile-first ordering page for Sticky Wings PH (Orani, Bataan). Orders are sent to the store's Facebook Messenger: the app does not store orders.
+A mobile-first ordering page for Sticky Wings PH (Orani, Bataan). Orders are sent to the store's Facebook Messenger, and the store also keeps its own copy of every order: the **Orders** card on the store page lists them all, with the total and a copy of the message.
 
 - **Customers** open the link (from Facebook, Messenger, or their home screen) and land on the menu. They pick wings, sizes and flavors into a cart. At checkout they add their name, mobile number and address once (saved on their phone for next time), choose delivery or pickup and Cash or GCash, and the page works out the **delivery fee and the total** by itself. **Send order on Messenger** opens the store's Messenger chat with the whole order written in the message (items, sauces, notes, subtotal, delivery fee and distance, total, payment, name, number, address, landmark and map pin). The customer taps Send there, and the store confirms in Messenger. The order is also copied, in case Messenger leaves the message box empty.
 - **Returning customers** see **Your usual?** at the top of the menu and a **Past orders** list (orders sent from their phone) with **Order again**. Anything sold out is skipped and named.
 - **Add to Home Screen.** The site is an installable web app (PWA). Android shows an "Add" button. iPhone gets step-by-step instructions. People inside the Facebook or Messenger browser are told to open it in Chrome or Safari first.
-- **The store page** (`/admin/`, PIN) opens or closes ordering, marks items or flavors sold out, changes prices, adds a photo to a menu item, and picks the ordering page design. Orders do not arrive there: they arrive in Messenger.
+- **The store page** (`/admin/`, PIN) opens or closes ordering, shows **every order** sent from the ordering page (New, Done, Cancelled, with a copy of the Messenger message and the total the store worked out itself), edits the **menu** (categories, foods, sizes, prices, sauces), marks items or flavors sold out, adds photos, and picks the ordering page design. Customers still send their order in Messenger, and the store confirms it there.
 
 ## Delivery fee
 
@@ -59,11 +59,13 @@ The server also prints a Wi-Fi address so you can open it on a phone on the same
 |---|---|---|
 | `PORT` | `8080` | Port to listen on |
 | `ADMIN_PIN` | `1234` | PIN for `/admin/`. **Change it.** Changing it logs everyone out |
-| `DATA_DIR` | `./data` | Where the JSON state file lives (when Supabase is not set up) |
+| `DATA_DIR` | `./data` | Where the JSON files live (`state.json`, `menu.json`, `orders.json`) when Supabase is not set up |
 | `TRUST_PROXY` | off | Set to `1` behind a host's proxy (Render, Railway, Fly, nginx) so rate limits see real visitor IPs. Turned on by itself on Vercel |
-| `SUPABASE_URL` | — | Supabase project URL. With `SUPABASE_SERVICE_ROLE_KEY`, the state (and photos, unless ImageKit is set) are kept in Supabase |
+| `SUPABASE_URL` | — | Supabase project URL. With `SUPABASE_SERVICE_ROLE_KEY`, the state, menu and orders (and photos, unless ImageKit is set) are kept in Supabase |
 | `SUPABASE_SERVICE_ROLE_KEY` | — | Supabase **service role** key (server-side only; never sent to the browser) |
 | `SUPABASE_BUCKET` | `menu-photos` | Storage bucket for menu photos (when ImageKit is not set) |
+| `SUPABASE_ACCESS_TOKEN` | — | Optional Supabase **personal access token** (`sbp_…`, server-side only). With it, the server runs `supabase/schema.sql` by itself when the tables are missing, so a fresh project needs no manual SQL. The service role key cannot do this: the REST API only reads and writes rows |
+| `SUPABASE_PROJECT_REF` | from `SUPABASE_URL` | Optional project ref, only needed when `SUPABASE_URL` is not `https://<project-ref>.supabase.co` |
 | `IMAGEKIT_PRIVATE_KEY` | — | ImageKit **private key**. With `IMAGEKIT_URL_ENDPOINT`, menu photos go to ImageKit and are served from its CDN |
 | `IMAGEKIT_URL_ENDPOINT` | — | ImageKit URL endpoint, e.g. `https://ik.imagekit.io/your_imagekit_id` |
 | `IMAGEKIT_FOLDER` | `/menu` | ImageKit media folder for menu photos |
@@ -72,14 +74,34 @@ The server also prints a Wi-Fi address so you can open it on a phone on the same
 
 The store page (`/admin/`) has a **Prices & photos** card. For each item you can:
 
-- change any size's price and press **Save prices** (**Reset** puts all of that item's prices back to `config/menu.json`);
-- **Add photo** / **Change photo**: pick a JPEG, PNG or WebP. The page shrinks it to 1200 px and saves it; the ordering page shows it right away (Kitchen Ticket and Sauce Lab show photos in their tiles, Honey Drip too). **Remove** goes back to the photo in `config/menu.json`, or the drawn tile art when there is none.
+- change any size's price and press **Save prices** (**Reset** puts all of that item's prices back to the menu's own price);
+- **Add photo** / **Change photo**: pick a JPEG, PNG or WebP. The page shrinks it to 1200 px and saves it; the ordering page shows it right away (Kitchen Ticket and Sauce Lab show photos in their tiles, Honey Drip too). **Remove** goes back to the photo on the menu, or the drawn tile art when there is none.
 
-Price changes are kept as small overrides on top of `config/menu.json` (`"itemId:variantId": price`), so the file stays the base menu and a menu edit still works. A price set back to the `menu.json` value drops the override. Names, descriptions, sizes and flavors are still edited in `config/menu.json`.
+A price change saved here is a small override kept in the state next to the menu's own price (`"itemId:variantId": price`). A price set back to the menu's price drops the override, and saving prices in the food's **Edit** form (below) clears the overrides for that food.
+
+### Orders from the store page
+
+The **Orders** card on the store page lists every order the ordering page sent, newest first:
+
+- **Tabs** for All, New, Done and Cancelled, each with a count. The tab title shows how many new orders are waiting, and the list refreshes by itself every 20 seconds (paused while you are typing in a menu form).
+- Each order shows the short code (`#9R24`, the same ref as in the Messenger message), when it came in, delivery or pickup, how the customer pays, their name, number and address (tap to call, text or open the map), the items with sizes, sauces and notes, and the subtotal, delivery fee (with the distance) and total.
+- **Mark done**, **Cancel order** or **Reopen** (back to New), **Copy message** (the same text the customer sent on Messenger) and **Delete**.
+- The total and the message are worked out by the server from the menu, not taken from the phone: the ordering page sends only item ids, sizes, sauces, quantities and notes (`POST /api/orders`). Sending the same ref twice (a double tap) keeps one copy.
+
+### The menu on the store page
+
+The **Menu & categories** card on the store page edits the whole menu — every category and food, including the ones that came from `config/menu.json`:
+
+- **Add category**: a new section on the ordering page (e.g. Drinks, Sides, Desserts). **Rename** and **Remove category** work on any category; removing one also removes its foods and their photos.
+- **Add food** (or **Add food to …** under a category): name, category, optional description and badge, and one or more sizes, each with a price and how many sauces a customer may pick with it (0 = no sauce choice).
+- **Edit** and **Remove** work on any food: renaming, moving it to another category, and changing its sizes, prices and sauces. The food's id and its sizes' ids stay the same, so its photo, sold-out switch and cart lines keep working. A photo is added under **Prices & photos** like any other item, and removing the food removes its photo. A category left empty stays (hidden from customers) until you remove the category itself.
+- Foods whose sizes and prices are still placeholders show a **prices to check** reminder; ticking **Prices are final** in the food's Edit form clears it.
+
+Changes show on the ordering page in all three designs right away. The menu is kept on its own (the `menu_categories` and `menu_items` tables in Supabase, or `data/menu.json` on a disk host): on the first run it starts from `config/menu.json` and is saved there, and from then on that saved copy is the menu — editing `config/menu.json` afterwards changes nothing until you edit the menu on the store page (or clear the saved menu). Ids are made from the names (`Lemonade` → `lemonade`, a second one → `lemonade-2`) and never change when the name is edited. The menu can have up to 20 categories and 100 foods, 6 sizes per food, and up to 6 sauces.
 
 ### Where the changes are saved
 
-Two things are saved, and each has its own driver (`lib/storage.js`), picked from the environment, so they mix freely:
+Each kind of changing data has its own driver (`lib/storage.js`), picked from the environment, so they mix freely:
 
 **The state** — open/closed, sold out, design, price changes, photo URLs:
 
@@ -88,6 +110,14 @@ Two things are saved, and each has its own driver (`lib/storage.js`), picked fro
 | When | `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are not set | Both set |
 | Where | `data/state.json` | one row in the `app_state` table |
 | Works on | a server with a disk (laptop, VPS, Railway/Render with a volume) | anywhere, including **Vercel** |
+
+**The menu and the orders** — categories, foods, sizes, prices and flavors; every order sent from the ordering page:
+
+| | **JSON files** (default) | **Supabase** |
+|---|---|---|
+| When | `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are not set | Both set |
+| Where | `data/menu.json` and `data/orders.json` | the `menu_categories`, `menu_items` and `orders` tables |
+| Works on | a server with a disk | anywhere, including **Vercel** |
 
 **The photos** — menu item photos added from the store page:
 
@@ -98,14 +128,17 @@ Two things are saved, and each has its own driver (`lib/storage.js`), picked fro
 
 For example: ImageKit for photos with Supabase (or with `data/state.json`) for the state. The start-up log, the bottom line of the store page and the "Before going live" checklist all say where changes are going. Under each photo added on the store page, the page also shows its link and where it is served from (e.g. `Served from ImageKit: https://ik.imagekit.io/…`) with a **Copy link** button for sharing it. Removing or replacing a photo deletes only photos this app uploaded: ImageKit needs the photo's `fileId` for that, so it is kept in the state (`photoRefs`); a photo that is only named in `config/menu.json` is never deleted.
 
-On **Vercel the site cannot write to its own files**, so set the Supabase keys there (below). Until you do, the menu and ordering work but nothing can be saved (opening/closing, sold out, prices, photos): each answer says why, and a "Before going live" warning on the store page explains it. ImageKit does not change that: photos may go to its CDN, but the state still has to be written somewhere — Supabase on Vercel.
+On **Vercel the site cannot write to its own files**, so set the Supabase keys there (below). Until you do, the menu and ordering work but nothing can be saved (opening/closing, sold out, prices, photos, menu edits and orders): each answer says why, and a "Before going live" warning on the store page explains it. ImageKit does not change that: photos may go to its CDN, but the state, menu and orders still have to be written somewhere — Supabase on Vercel.
 
 To set Supabase up:
 
 1. Create a project at supabase.com (the free plan is plenty).
-2. Open **SQL Editor**, paste `supabase/schema.sql`, **Run**. It creates `app_state`, the public `menu-photos` bucket, and the access rules (the table is readable only with the service role key; photos are public to view).
-3. Copy **Project URL** and the **service_role** key from **Project Settings → API** into `.env` (and into Vercel, below).
-4. Restart. The start-up log prints `[storage] State in Supabase (app_state row); photos in the Supabase Storage bucket "menu-photos".`
+2. Create the tables, **one of two ways**:
+   - **Let the site do it:** make a personal access token at [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens) (or avatar → **Account → Access Tokens** → **Generate new token** — these are account-level tokens, not under the project's settings) and set `SUPABASE_ACCESS_TOKEN` next to the other keys. On boot the server checks the four tables and, if any are missing, runs `supabase/schema.sql` for you and logs `[storage] Created the Supabase tables and the menu-photos bucket from supabase/schema.sql.` Keep the token server-side only (it can run SQL on your projects) and unset it once the tables exist if you like — the server then only checks that they are there.
+   - **By hand:** open **SQL Editor**, paste `supabase/schema.sql`, **Run**. The service role key cannot do this step from code: the REST API reads and writes rows, it cannot run `CREATE TABLE`.
+   Either way you get `app_state`, `menu_categories`, `menu_items` and `orders`, the public `menu-photos` bucket, and the access rules (the tables are readable only with the service role key; photos are public to view). Run it again after pulling an update that adds tables: every statement in it is safe to repeat.
+3. Copy **Project URL** (Project Settings → Data API) and the **service_role** key (Project Settings → API Keys, under "Legacy API keys") into `.env` (and into Vercel, below). Supabase is retiring `anon`/`service_role` keys in early 2027 in favour of `sb_publishable_…`/`sb_secret_…` keys; a `sb_secret_…` key works in `SUPABASE_SERVICE_ROLE_KEY` too (never the publishable one — it cannot write).
+4. Restart. The start-up log prints `[storage] State in Supabase (app_state row); photos in the Supabase Storage bucket "menu-photos".` and `[storage] Menu in Supabase (menu_categories, menu_items); orders in Supabase (orders).` If a table is still missing, the log, the start-up warning and the store page's "Before going live" checklist all say which table it is and how to create it.
 
 To put photos on ImageKit instead:
 
@@ -116,7 +149,7 @@ To put photos on ImageKit instead:
 
 ## Before going live: finish the menu
 
-I couldn't read the Facebook page (it needs a login), so the menu is based on the Orani branch's Foodpanda listing plus placeholders. Everything to change is in **`config/menu.json`**:
+I couldn't read the Facebook page (it needs a login), so the menu is based on the Orani branch's Foodpanda listing plus placeholders. `config/menu.json` holds that starting menu (the menu's first run copies it to Supabase or `data/menu.json`), and everything can then be changed on the store page's **Menu & categories** card:
 
 | Item | Status |
 |---|---|
@@ -164,7 +197,7 @@ The logo and app icons in `public/icons/` are drawn placeholders, not the real S
 
 ## Deploying: Vercel
 
-This project is set up for **Vercel**: `vercel.json` sends every request to `server.js` (as an Express function) and bundles `config/`, `public/` and `data/`. `server.js` only calls `app.listen` when run directly (`npm start`), so the same file works locally and on Vercel. On Vercel the server also turns on `trust proxy` by itself so rate limits see real visitor IPs.
+This project is set up for **Vercel**: `vercel.json` sends every request to `server.js` (as an Express function) and bundles `config/`, `public/`, `data/` and `supabase/schema.sql` (so the server can create the tables on first boot when `SUPABASE_ACCESS_TOKEN` is set). `server.js` only calls `app.listen` when run directly (`npm start`), so the same file works locally and on Vercel. On Vercel the server also turns on `trust proxy` by itself so rate limits see real visitor IPs.
 
 1. Push the project to GitHub (`.env`, `data/` and `public/images/uploads/` are in `.gitignore`) and import it at vercel.com, **or** run `npx vercel` in this folder.
 2. In **Project → Settings → Environment Variables** add:
@@ -175,7 +208,7 @@ This project is set up for **Vercel**: `vercel.json` sends every request to `ser
 3. Run `supabase/schema.sql` once in Supabase if you have not already.
 4. Deploy. Open `/admin/`, log in, and check the "Before going live" list is clear; the bottom of the store page says where changes are going (e.g. "saved in Supabase; photos are saved in ImageKit").
 
-`data/state.json` is not deployed (it is in `.gitignore` and, on Vercel, unwritable), so the state starts from the defaults in `config/store.json` + `config/menu.json` and then whatever is in Supabase. Menu edits made in `config/menu.json` go live with the next deploy (or push, with a Vercel Git integration).
+`data/` is not deployed (it is in `.gitignore` and, on Vercel, unwritable), so the state starts from the defaults in `config/store.json`, and the menu and orders start from `config/menu.json` and nothing, then whatever is in Supabase. The first boot copies `config/menu.json` into the `menu_categories` and `menu_items` tables; from then on, menu edits are made on the store page and saved in Supabase (so editing `config/menu.json` later has no effect until the saved menu is cleared).
 
 Any other Node host with HTTPS and a **persistent disk** still works too: set `ADMIN_PIN`, `TRUST_PROXY=1` and `DATA_DIR` to the mounted volume path, and start with `npm start`. Without Supabase or a disk, changes are wiped on every restart or redeploy.
 
@@ -189,8 +222,8 @@ After you change `public/app.js`, `public/honey.css`, `public/lab/`, `public/tic
 
 ## Good to know
 
-- **Orders live in Messenger.** The app keeps no orders on the server. Each customer's details, cart and past orders are saved only in their own browser.
-- **Check every order in Messenger.** The total in the message is worked out on the customer's phone, so someone could edit the message before sending: confirm the items, prices and fee before cooking.
+- **Orders go to Messenger, and the store keeps a copy.** Every order sent from the ordering page is saved on the server (Supabase, or `data/orders.json` on a disk host) and listed on the store page's **Orders** card, with the total and message worked out by the server from the menu. Each customer's details, cart and past orders are saved only in their own browser.
+- **Check every order in Messenger.** The total written in the customer's message is worked out on their phone, so someone could edit it before sending: the total on the store page's **Orders** card is the one the server worked out from the menu — cook and charge by that one.
 - **Messenger pre-fills the message on most phones** (the m.me link's `text` setting). When it doesn't, the customer is told to paste it: the order is copied on tap.
 - **No accidental double taps:** when a tap changes what is under the finger (a page opens, a pop-up closes), a second tap on the same spot within a moment is ignored, so a quick second tap can't land on the send button. Taps elsewhere and the keyboard always work at once.
 - No online card or GCash payment processing. GCash is "send money, then send a screenshot".
@@ -198,16 +231,18 @@ After you change `public/app.js`, `public/honey.css`, `public/lab/`, `public/tic
 ## Files
 
 ```
-server.js                  menu and store data, store PIN, sold-out and open/closed state, price/photo changes, static files
-lib/storage.js             where the changing data lives: state in data/state.json or Supabase; photos on disk, in Supabase Storage or ImageKit
+server.js                  store PIN, open/closed and sold-out state, menu edits, orders (takes and works out the total), photos, static files
+lib/storage.js             where the changing data lives: state in data/state.json or Supabase; menu in data/menu.json or Supabase; orders in data/orders.json or Supabase; photos on disk, in Supabase Storage or ImageKit
 lib/env.js                 reads .env (KEY=value) into the environment; no dependency
-supabase/schema.sql        Supabase setup: app_state table, menu-photos bucket and access rules
+supabase/schema.sql        Supabase setup: app_state, menu_categories, menu_items and orders tables, menu-photos bucket and access rules
 vercel.json                Vercel build: server.js as the function, config/public/data bundled
 .env.example               copy to .env and fill in (PIN, optional Supabase and ImageKit keys)
 data/state.json            saved state on a disk host (open/closed, sold out, design, price changes, photo URLs and ImageKit file ids) — not committed
+data/menu.json             saved menu on a disk host (categories, foods, sizes, prices, flavors) — not committed
+data/orders.json           saved orders on a disk host — not committed
 public/images/uploads/     photos added from the store page on a disk host — not committed
 config/store.json          store details, map pin, delivery fee rules, barangay and town centres, payment methods, live design
-config/menu.json           menu, flavors, prices (the base menu; the store page's changes sit on top)
+config/menu.json           the starting menu, flavors and prices (copied on the first run; then edited on the store page)
 public/index.html          customer app shell, Honey Drip design
 public/app.js              Honey Drip app (menu, cart, checkout sent on Messenger, past orders, install prompts)
 public/honey.css           Honey Drip styles (its spacing, corner and text sizes are defined once at the top)

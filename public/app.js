@@ -405,13 +405,14 @@
       quote: o.quote,
       subtotal: o.subtotal,
       total: o.total,
+      ref: SWDelivery.orderRef(S.checkout.ref),
     });
   }
 
   /**
-   * "Send order on Messenger": keep the order in Past orders, copy it, open the store's Messenger chat with it
-   * written in, then show how to finish. Browsers only allow copying and opening a new tab inside the tap,
-   * so nothing is awaited before SWDelivery.send.
+   * "Send order on Messenger": keep the order in Past orders, save a copy in the store's records, copy it,
+   * open the store's Messenger chat with it written in, then show how to finish. Browsers only allow copying
+   * and opening a new tab inside the tap, so nothing is awaited before SWDelivery.send.
    */
   function sendOrder() {
     if (!S.profile) return route(true);
@@ -419,12 +420,12 @@
     if (Date.now() - (S.sendAt || 0) < 1000) return;
     S.sendAt = Date.now();
     const o = orderNow();
-    const text = orderMessage(o);
     // One id per cart, however many times it is sent: sending it again replaces its Past-orders entry.
     if (!S.checkout.ref) {
       S.checkout.ref = uid();
       saveCheckout();
     }
+    const text = orderMessage(o);
     const entry = {
       id: S.checkout.ref,
       createdAt: new Date().toISOString(),
@@ -438,7 +439,8 @@
     LS.set('sw_orders', S.orders);
     const sent = (S.sent = { id: entry.id, text, total: o.total, copied: null });
     buzz([20, 60, 30]);
-    SWDelivery.send(S.store, text).then((res) => {
+    // A copy also goes to the store's records (order history on the store page); Messenger opens either way.
+    SWDelivery.send(S.store, text, SWDelivery.orderPayload({ ref: S.checkout.ref, cart: S.cart, checkout: S.checkout, profile: S.profile })).then((res) => {
       sent.copied = res.copied;
       paintCopied();
     });

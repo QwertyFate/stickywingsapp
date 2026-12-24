@@ -359,6 +359,7 @@
       quote: o.quote,
       subtotal: o.subtotal,
       total: o.total,
+      ref: SWDelivery.orderRef(S.checkout.ref),
     });
   };
 
@@ -366,11 +367,11 @@
   TK.sendOrder = () => {
     if (!S.profile) return TK.hooks.go('#/details');
     const o = TK.orderNow();
-    const text = TK.orderText();
     if (!S.checkout.ref) {
       S.checkout.ref = uid();
       TK.saveCheckout();
     }
+    const text = TK.orderText();
     // Kept on this phone for "Order again": one entry per cart, however many times it is sent.
     const entry = {
       id: S.checkout.ref,
@@ -385,7 +386,8 @@
     TK.saveOrders();
     S.sent = { id: entry.id, text, total: o.total, copied: null };
     TK.buzz([15, 40, 15]);
-    SWDelivery.send(S.store, text).then((res) => {
+    // A copy also goes to the store's records (order history on the store page); Messenger opens either way.
+    SWDelivery.send(S.store, text, SWDelivery.orderPayload({ ref: S.checkout.ref, cart: S.cart, checkout: S.checkout, profile: S.profile })).then((res) => {
       S.sent.copied = res.copied;
       if (TK.hooks.sentUpdate) TK.hooks.sentUpdate();
     });

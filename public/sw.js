@@ -1,5 +1,5 @@
 /* Sticky Wings service worker: makes the app installable, loads fast, and shows the menu offline. */
-const VERSION = 'sw-v14';
+const VERSION = 'sw-v16';
 const SHELL_CACHE = `shell-${VERSION}`;
 const DATA_CACHE = `data-${VERSION}`;
 const SHELL = ['/', '/manifest.webmanifest', '/icons/logo.svg', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];

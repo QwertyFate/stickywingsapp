@@ -3583,6 +3583,7 @@
       quote: o.quote,
       subtotal: o.subtotal,
       total: o.total,
+      ref: SWDelivery.orderRef(S.checkout.ref),
     });
   }
 
@@ -3606,13 +3607,13 @@
     // One order per slide, even if a slide and a tap land together.
     if (Date.now() - S.sentAt < 1500) return ui.reset();
     S.sentAt = Date.now();
-    const text = orderText(o);
     // One reference per tray, kept until "I sent it" (or the tray is emptied): sending the same tray again
     // replaces its Past-orders entry instead of adding another.
     if (!S.checkout.ref) {
       S.checkout.ref = uid();
       saveCheckout();
     }
+    const text = orderText(o);
     const entry = {
       id: S.checkout.ref,
       createdAt: new Date().toISOString(),
@@ -3629,7 +3630,8 @@
     // The finish page's entry goes in first: if the browser won't open a new tab, Messenger opens in
     // this one, and the phone's Back button comes back to "Finish in Messenger".
     location.hash = '#/sent';
-    SWDelivery.send(S.store, text).then((res) => {
+    // A copy also goes to the store's records (order history on the store page); Messenger opens either way.
+    SWDelivery.send(S.store, text, SWDelivery.orderPayload({ ref: S.checkout.ref, cart: S.cart, checkout: S.checkout, profile: S.profile })).then((res) => {
       sent.copied = res.copied;
       if (S.sent === sent && S.paintSent) S.paintSent();
     });
